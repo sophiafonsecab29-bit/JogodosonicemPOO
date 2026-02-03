@@ -1,0 +1,146 @@
+* {
+ padding: 0;
+ margin: 0;
+ box-sizing: border-box;
+}
+.gameplay {
+  width: 100%;
+  max-width: 2000px;
+  height: 1000px;
+  border: 2px solid #fff;
+  position: relative;
+  overflow: hidden;
+
+  background-image: url("./Arquivos/Fundo.png");
+  background-repeat: repeat-x;       
+  background-size: 100% 100%;          
+  background-position: 0 center;     
+  animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -1000px;
+  }
+}
+
+.score {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 30px;
+  color: white;
+  font-family: 'Press Start 2P', Arial;
+  z-index: 9999; /* FICA POR CIMA DE TUDO */
+}
+
+
+
+.sonic {
+ bottom: 110px;
+ position: absolute;
+ width: 150px;
+ left: 50px;
+ transition: left 0.1s linear; /* movimento suave */
+
+}
+@keyframes sonic_animation {
+ 0% {
+ bottom: 110px;
+ }
+ 25% {
+ bottom: 300px;
+ }
+ 75% {
+ bottom: 450px;
+ }
+ 100% {
+ bottom: 110px;
+ }
+}
+
+.jump {
+ animation: 1s sonic_animation infinite ease-out;
+}
+.eggman {
+ width: 250px;
+ position: absolute;
+ bottom: 110px;
+ right: 0;
+ animation: 2s eggman_animation infinite linear;
+}
+@keyframes eggman_animation {
+ 0% {
+ right: -250px;
+ }
+ 100% {
+ right: 100%;
+ }
+}
+
+.fundo {
+ width: 100%;
+ height: 100%;
+}
+
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: red;
+  font-size: 3rem;
+  font-family: 'Press Start 2P', sans-serif;
+  text-shadow: 2px 2px 5px black;
+  opacity: 0;
+  z-index: 10; /* fica acima de tudo */
+  transition: opacity 1s ease;
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 5px); }
+  50% { transform: translate(5px, -5px); }
+  75% { transform: translate(-5px, -5px); }
+}
+/* Jogar Novamente */
+.reiniciar-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-60%, 400%);
+  padding: 14px 22px;
+  font-size: 20px;
+  font-weight: 700;
+  background: #fa1d0daf;
+  border: 3px solid #fbff00;
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 999; /* garante que fique acima de tudo */
+  box-shadow: 0 -1px 100px rgb(255, 0, 0);
+  color: #ffffff;
+}
+ 
+/* estilo quando o botão é focado (acessibilidade teclado) */
+.reiniciar-btn:focus {
+  outline: 3px solid #4d90fe;
+}
+
+@keyframes shake {
+ 0% { transform: translate(2px, 2px); }
+ 25% { transform: translate(-2px, -2px); }
+ 50% { transform: translate(2px, -2px); }
+ 75% { transform: translate(-2px, 2px); }
+ 100% { transform: translate(0, 0); }
+}
+.shake {
+ animation: shake 0.3s;
+}
+
